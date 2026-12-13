@@ -19,6 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#10150b);--ink:light-dark(#1c2112,#eef0e6);--mute:light-dark(#4d5540,#b9c0a8);--ol:#2f3d1c;--ol2:light-dark(#e8ecdc,#1b2410);--az:#1d4fa0;--az2:light-dark(#1d4fa0,#8fb1ec);--wa:#1f8f4e;--line:light-dark(#d9dccd,#2c3520)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
@@ -26,27 +27,113 @@ h2{font-size:clamp(28px,4vw,40px)}
 .band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--wa);color:#fff;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--az2);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.hero{background:var(--ol);color:#f4f6ec}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(38px,5.6vw,60px);color:#fff}
-.hero p.lead{font-size:clamp(18px,2vw,21px);max-width:34ch;color:#dfe6cc;margin:18px 0 28px}
-.who{font-size:15px;color:#c5cfae;margin-top:18px}
-.scene{width:100%;aspect-ratio:6/5;display:block;border-radius:18px}
-.sun{animation:rise 3s ease-out both}@keyframes rise{from{transform:translateY(30px);opacity:0}}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.scene{max-height:360px;aspect-ratio:auto}}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--az2);outline-offset:3px}
+.layer{position:absolute;left:0;right:0;bottom:0;will-change:transform}
+.layer svg{display:block;width:100%;height:auto}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:linear-gradient(#7fa9e0,#cfe0f1 60%,#eef3f6)}
+.hero .layer svg{height:100svh;min-height:600px}
+.hero .layer:first-of-type svg{animation-name:sun}@keyframes sun{from{transform:translateY(30%);opacity:0}}
+.htxt{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-start;padding:clamp(70px,12vh,130px) max(5vw,16px) 0}
+.htxt .in{max-width:1240px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(40px,7vw,80px);color:#1f2a10;max-width:13ch}
+.hero .lead{font-size:clamp(18px,2vw,21px);font-weight:600;max-width:34ch;color:#1c2112;margin:16px 0 24px}
+.hero::before{content:"";position:absolute;inset:0 0 40%;z-index:4;background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.25) 60%,transparent);pointer-events:none}
+.hero .who2{margin:-8px 0 22px;font-size:clamp(14px,3.8vw,16px);font-weight:600;color:#2f3d1c}
+.htxt .in>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.htxt .in>:nth-child(2){animation-delay:.25s}.htxt .in>:nth-child(3){animation-delay:.45s}.htxt .in>:nth-child(4){animation-delay:.6s}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+.hero .layer svg{animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
+.hero .layer:nth-of-type(2) svg{animation-delay:.1s}.hero .layer:nth-of-type(3) svg{animation-delay:.2s}.hero .layer:nth-of-type(4) svg{animation-delay:.3s}.hero .layer:nth-of-type(5) svg{animation-delay:.4s}
+@keyframes rise{from{transform:translateY(18%)}}
+.btn.wa{animation:up .9s .6s both,pulse 2.8s 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,143,78,.55)}70%{box-shadow:0 0 0 16px rgba(31,143,78,0)}100%{box-shadow:0 0 0 0 rgba(31,143,78,0)}}
+</style>
+<header class="hero" id="top">
+  <div class="layer" data-speed="0.1"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice"><circle cx="1130" cy="230" r="120" fill="#ffd97a" opacity=".18"/><circle cx="1130" cy="230" r="72" fill="#ffd97a"/></svg></div>
+  <div class="layer" data-speed="0.22"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice"><path d="M0 520 Q260 400 560 470 T1100 430 T1440 450 V900 H0Z" fill="#b4c08a"/></svg></div>
+  <div class="layer" data-speed="0.38"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice"><path d="M0 600 Q320 510 700 570 T1440 540 V900 H0Z" fill="#94a463"/><path d="M0 600 Q320 510 700 570 T1440 540" fill="none" stroke="#d8dfbd" stroke-width="4"/><path d="M0 650 Q340 570 720 625 T1440 600" fill="none" stroke="#d8dfbd" stroke-width="3" opacity=".7"/></svg></div>
+  <div class="layer" data-speed="0.55"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+    <defs><g id="ol"><rect x="-4" y="-6" width="8" height="36" rx="3" fill="#4a3a26"/><ellipse cx="0" cy="-20" rx="32" ry="22" fill="#5f7034"/><ellipse cx="-9" cy="-27" rx="17" ry="11" fill="#7f9150"/><ellipse cx="0" cy="30" rx="22" ry="4" fill="#000" opacity=".18"/></g></defs>
+    <path d="M0 700 Q360 630 760 680 T1440 660 V900 H0Z" fill="#6b7a3d"/>
+    <path d="M0 700 Q360 630 760 680 T1440 660" fill="none" stroke="#c9d19f" stroke-width="4"/>
+    <g transform="translate(860 560) scale(1.5)">
+      <path d="M0 40 V0 L40 -26 L80 0 V40Z" fill="#f2efe6"/>
+      <path d="M80 0 L110 -6 V36 L80 40Z" fill="#d6d1c2"/>
+      <path d="M-6 2 L40 -30 L86 2" fill="none" stroke="#a45a35" stroke-width="7" stroke-linecap="round"/>
+      <path d="M40 -30 L60 -16" stroke="#f2efe6" stroke-width="8"/>
+      <rect x="16" y="10" width="14" height="30" fill="#2f3d1c"/>
+      <rect x="50" y="10" width="14" height="12" fill="#1d4fa0"/>
+      <path d="M84 6 L96 4 M88 18 L104 15 M86 30 L100 28" stroke="#b9b3a2" stroke-width="2"/>
+    </g>
+    <use href="#ol" x="160" y="660"/><use href="#ol" x="330" y="645"/><use href="#ol" x="560" y="660"/><use href="#ol" x="1150" y="640"/><use href="#ol" x="1330" y="650"/>
+  </svg></div>
+  <div class="layer" data-speed="0.8"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice"><path d="M0 800 Q420 740 820 780 T1440 770 V900 H0Z" fill="#3f4c1f"/><g fill="#2f3d1c"><path d="M90 800 q10-40 20 0z"/><path d="M120 798 q8-30 16 0z"/><path d="M1240 790 q10-44 20 0z"/><path d="M1272 792 q8-30 16 0z"/><path d="M700 784 q9-36 18 0z"/></g><rect y="860" width="1440" height="40" fill="#2f3d1c"/></svg></div>
+  <div class="htxt"><div class="in">
+    <h1>Compro terrenos e ruínas em Portugal</h1>
+    <p class="lead">Tem um terreno parado, uma casa velha ou uma herança por resolver? Fale comigo. Respondo depressa, digo logo se me interessa e pago como combinarmos.</p>
+    <p class="who2">Ricardo · português emigrado · sem comissões</p>
+    <a class="btn wa" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Falar pelo WhatsApp</a>
+  </div></div>
+</header>
+
+<style>
 .buy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:28px}
 .buy article{background:var(--ol2);border-radius:16px;padding:24px}
 .buy h3{font-size:21px;margin-bottom:8px}
 .buy p{margin:0;color:var(--mute)}
 .buy svg{width:44px;height:44px;margin-bottom:14px}
-.steps{counter-reset:s;display:grid;gap:22px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2 class="rv">O que compro</h2>
+    <div class="buy">
+      <article class="rv"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 34 Q22 18 40 30 V40 H4Z" fill="#6b7a3d"/><circle cx="31" cy="12" r="6" fill="#e3b84a"/></svg><h3>Terrenos rústicos</h3><p>Mato, pinhal, olival, terra de semeadura. Pequenos ou grandes, com ou sem acesso bom.</p></article>
+      <article class="rv"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 38 V20 L22 10 L36 20 V38Z" fill="#d6d1c2"/><path d="M6 21 L22 9 L38 21" stroke="#a45a35" stroke-width="4" fill="none"/><rect x="18" y="26" width="8" height="12" fill="#2f3d1c"/></svg><h3>Ruínas e casas velhas</h3><p>Paredes de pedra, palheiros, casas por recuperar, mesmo com pouco terreno à volta.</p></article>
+      <article class="rv"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="6" width="28" height="34" rx="3" fill="#e8ecdc" stroke="#1d4fa0" stroke-width="3"/><path d="M14 16 H30 M14 23 H30 M14 30 H24" stroke="#1d4fa0" stroke-width="3"/></svg><h3>Heranças por resolver</h3><p>Herdeiros que vivem longe e não sabem o que fazer à terra. Falamos com calma e à distância.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{counter-reset:s;display:grid;gap:22px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));padding:0}
 .steps li{list-style:none;border-top:3px solid var(--az);padding-top:16px}
 .steps b{display:block;font-size:20px;margin-bottom:6px}
-.steps li::before{counter-increment:s;content:"Passo " counter(s);font-size:14px;font-weight:600;color:var(--az2)}
+.steps li::before{counter-increment:s;content:"Passo " counter(s);font-size:16px;font-weight:600;color:var(--az2)}
 .steps p{margin:0;color:var(--mute)}
 .alt{background:var(--ol2)}
+</style>
+<section class="band alt">
+  <div class="wrap">
+    <h2 class="rv">Como funciona</h2>
+    <ol class="steps">
+      <li class="rv"><b>Manda-me uma mensagem</b><p>Pelo WhatsApp, com o que tiver: onde fica, fotografias e o preço que pede.</p></li>
+      <li class="rv"><b>Digo-lhe se me interessa</b><p>Vejo o terreno no mapa e no PDM e respondo-lhe com franqueza, sem o fazer esperar.</p></li>
+      <li class="rv"><b>Fechamos com contrato e escritura</b><p>Contrato-promessa e escritura com solicitador ou notário, pagamento por transferência, tudo por escrito.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.mid{position:relative;height:70vh;min-height:420px;overflow:hidden;background:linear-gradient(#f4b27a,#f9d9a8 55%,#fbe9c8)}
+.mid .layer{bottom:-10%}
+.mid .t{position:relative;z-index:3;height:100%;display:grid;place-content:center;text-align:center;padding:20px}
+.mid h2{color:#2f3d1c;font-size:clamp(30px,5vw,52px);max-width:18ch;margin:auto}
+.mid p{color:#2f3d1c;font-weight:600;font-size:19px;margin:14px auto 0;max-width:40ch}
+</style>
+<section class="mid" aria-label="Terra parada ao pôr do sol">
+  <div class="layer" data-speed="0.15" data-rel><svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMax slice"><circle cx="300" cy="420" r="90" fill="#ffe2a0"/><path d="M0 480 Q360 400 760 460 T1440 430 V700 H0Z" fill="#c98f5a" opacity=".7"/></svg></div>
+  <div class="layer" data-speed="-0.12" data-rel><svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMax slice"><path d="M0 560 Q400 500 800 545 T1440 520 V700 H0Z" fill="#7d6a3a"/><g fill="#4b3d1f"><rect x="1050" y="470" width="8" height="60"/><ellipse cx="1054" cy="460" rx="40" ry="26"/><rect x="180" y="490" width="7" height="50"/><ellipse cx="183" cy="482" rx="32" ry="20"/></g><path d="M0 640 Q500 600 1000 630 T1440 620 V700 H0Z" fill="#3f4c1f"/></svg></div>
+  <div class="t"><div><h2 class="rv">Terra parada não rende. Conversada, resolve-se.</h2><p class="rv">Muitos dos terrenos que compro estavam esquecidos há anos. Basta uma mensagem para começar.</p></div></div>
+</section>
+
+<style>
 .send{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .list{margin:20px 0 0;padding:0;list-style:none}
 .list li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
@@ -54,117 +141,69 @@ h2{font-size:clamp(28px,4vw,40px)}
 .card{background:var(--ol);color:#f4f6ec;border-radius:18px;padding:28px}
 .card h3{font-size:24px;color:#fff;margin-bottom:10px}
 .card p{color:#dfe6cc;margin:0 0 20px}
-.card a.mail{color:#fff}
 @media(max-width:760px){.send{grid-template-columns:1fr}}
-.faq details{border-bottom:1px solid var(--line);padding:16px 0}
-.faq summary{cursor:pointer;font-weight:800;font-size:19px;min-height:44px;display:flex;align-items:center}
-.faq p{margin:8px 0 0;color:var(--mute);max-width:68ch}
-.foot{background:var(--ol);color:#dfe6cc;text-align:center}
-.foot h2{color:#fff;margin-bottom:18px}
-.foot small{display:block;margin-top:22px;font-size:14px;color:#b6c19a;line-height:1.9}
-.foot a{color:#fff}
 </style>
-</head>
-<body>
-<header class="band hero">
-  <div class="wrap">
-    <div>
-      <h1>Compro terrenos e ruínas em Portugal</h1>
-      <p class="lead">Tem um terreno parado, uma casa velha ou uma herança por resolver? Fale comigo. Respondo depressa, digo logo se me interessa e pago como combinarmos.</p>
-      <a class="btn wa" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Falar pelo WhatsApp</a>
-      <p class="who">Ricardo · português emigrado · trato dos negócios em nome da família · particular, não sou agência nem cobro comissões</p>
-    </div>
-    <svg class="scene" viewBox="0 0 600 500" role="img" aria-label="Encosta com socalcos, oliveiras e uma casa de pedra caiada ao sol">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb6e8"/><stop offset="1" stop-color="#e9f0f6"/></linearGradient>
-        <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa86a"/><stop offset="1" stop-color="#6b7a3d"/></linearGradient>
-        <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8c48"/><stop offset="1" stop-color="#4c5a26"/></linearGradient>
-        <g id="ol"><rect x="-3" y="-4" width="6" height="26" rx="2" fill="#4a3a26"/><ellipse cx="0" cy="-14" rx="22" ry="15" fill="#5f7034"/><ellipse cx="-6" cy="-19" rx="12" ry="8" fill="#7f9150"/><ellipse cx="0" cy="22" rx="16" ry="3" fill="#000" opacity=".18"/></g>
-      </defs>
-      <rect width="600" height="500" fill="url(#sky)"/>
-      <circle class="sun" cx="470" cy="110" r="46" fill="#ffd97a"/>
-      <circle cx="470" cy="110" r="70" fill="#ffd97a" opacity=".18"/>
-      <path d="M0 250 Q150 170 300 215 T600 190 V500 H0Z" fill="#b4c08a"/>
-      <path d="M0 300 Q180 240 330 280 T600 260 V500 H0Z" fill="url(#h1)"/>
-      <path d="M0 300 Q180 240 330 280 T600 260" fill="none" stroke="#d8dfbd" stroke-width="3"/>
-      <path d="M0 370 Q200 320 360 355 T600 340 V500 H0Z" fill="url(#h2)"/>
-      <path d="M0 370 Q200 320 360 355 T600 340" fill="none" stroke="#c9d19f" stroke-width="3"/>
-      <g transform="translate(330 248)">
-        <path d="M0 40 V0 L40 -26 L80 0 V40Z" fill="#f2efe6"/>
-        <path d="M80 0 L110 -6 V36 L80 40Z" fill="#d6d1c2"/>
-        <path d="M-6 2 L40 -30 L86 2" fill="none" stroke="#a45a35" stroke-width="7" stroke-linecap="round"/>
-        <path d="M40 -30 L60 -16" stroke="#f2efe6" stroke-width="8"/>
-        <rect x="16" y="10" width="14" height="30" fill="#2f3d1c"/>
-        <rect x="50" y="10" width="14" height="12" fill="#1d4fa0"/>
-        <path d="M84 6 L96 4 M88 18 L104 15 M86 30 L100 28" stroke="#b9b3a2" stroke-width="2"/>
-      </g>
-      <use href="#ol" x="120" y="300"/><use href="#ol" x="200" y="285"/><use href="#ol" x="520" y="270"/>
-      <use href="#ol" x="80" y="390"/><use href="#ol" x="190" y="375"/><use href="#ol" x="300" y="380"/><use href="#ol" x="430" y="372"/><use href="#ol" x="540" y="368"/>
-      <path d="M0 450 Q300 420 600 440 V500 H0Z" fill="#3f4c1f"/>
-    </svg>
-  </div>
-</header>
-<section class="band">
-  <div class="wrap">
-    <h2>O que compro</h2>
-    <div class="buy">
-      <article><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 34 Q22 18 40 30 V40 H4Z" fill="#6b7a3d"/><circle cx="31" cy="12" r="6" fill="#e3b84a"/></svg><h3>Terrenos rústicos</h3><p>Mato, pinhal, olival, terra de semeadura. Pequenos ou grandes, com ou sem acesso bom.</p></article>
-      <article><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 38 V20 L22 10 L36 20 V38Z" fill="#d6d1c2"/><path d="M6 21 L22 9 L38 21" stroke="#a45a35" stroke-width="4" fill="none"/><rect x="18" y="26" width="8" height="12" fill="#2f3d1c"/></svg><h3>Ruínas e casas velhas</h3><p>Paredes de pedra, palheiros, casas por recuperar, mesmo com pouco terreno à volta.</p></article>
-      <article><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="6" width="28" height="34" rx="3" fill="#e8ecdc" stroke="#1d4fa0" stroke-width="3"/><path d="M14 16 H30 M14 23 H30 M14 30 H24" stroke="#1d4fa0" stroke-width="3"/></svg><h3>Heranças por resolver</h3><p>Herdeiros que vivem longe e não sabem o que fazer à terra. Falamos com calma e à distância.</p></article>
-    </div>
-  </div>
-</section>
-<section class="band alt">
-  <div class="wrap">
-    <h2>Como funciona</h2>
-    <ol class="steps" style="padding:0">
-      <li><b>Manda-me uma mensagem</b><p>Pelo WhatsApp, com o que tiver: onde fica, fotografias e o preço que pede.</p></li>
-      <li><b>Digo-lhe se me interessa</b><p>Vejo o terreno no mapa e no PDM e respondo-lhe com franqueza, sem o fazer esperar.</p></li>
-      <li><b>Fechamos com contrato e escritura</b><p>Contrato e escritura com advogado, solicitador ou notário, pagamento por transferência, tudo por escrito.</p></li>
-    </ol>
-  </div>
-</section>
 <section class="band">
   <div class="wrap send">
-    <div>
+    <div class="rv">
       <h2>O que me deve enviar</h2>
       <ul class="list">
         <li>Localização: concelho, freguesia ou um ponto no Google Maps</li>
-        <li>Número do artigo da matriz, se o tiver (está na caderneta ou numa foto do recibo do IMI)</li>
+        <li>Número do artigo da matriz, se o tiver (está na caderneta)</li>
         <li>Área aproximada</li>
         <li>Preço que pede</li>
         <li>Duas ou três fotografias</li>
         <li>Se tem água, luz, poço ou construção</li>
       </ul>
     </div>
-    <div class="card">
+    <div class="card rv">
       <h3>Não tem os papéis à mão?</h3>
       <p>Não faz mal. Mande o que souber. Com a localização consigo ver quase tudo no mapa.</p>
       <a class="btn wa" href="#" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
-      <p class="num" style="margin:14px 0 0;font-size:15px"></p>
-      <p style="margin:6px 0 0;font-size:15px">Email: <a class="mail" href="mailto:ricardo@comproterrenos.pt">ricardo@comproterrenos.pt</a></p>
+      <p class="num" style="margin:14px 0 0;font-size:17px;font-weight:600;color:#fff"></p>
     </div>
   </div>
 </section>
+
+<style>
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:800;font-size:19px;min-height:44px;display:flex;align-items:center}
+.faq p{margin:8px 0 0;color:var(--mute);max-width:68ch}
+</style>
 <section class="band alt faq">
   <div class="wrap" style="max-width:860px">
-    <h2>Perguntas que me fazem</h2>
+    <h2 class="rv">Perguntas que me fazem</h2>
     <details><summary>É uma agência ou uma empresa?</summary><p>Não. Sou um particular, português, que compra terra para investir e cuidar dela, com a família. Não cobro comissões a quem vende.</p></details>
-    <details><summary>Paga logo?</summary><p>Pago como ficar combinado por escrito, de forma segura para os dois, na escritura.</p></details>
-    <details><summary>Somos vários herdeiros. Dá?</summary><p>Dá, desde que todos estejam de acordo e assinem. Quem viver longe pode passar uma procuração.</p></details>
+    <details><summary>Paga logo?</summary><p>Pago como fica escrito no contrato. Pode ser de uma vez na escritura, ou com sinal e o resto em prestações, se for melhor para as duas partes.</p></details>
     <details><summary>O terreno não está no BUPi. Faz mal?</summary><p>Não. Podemos tratar disso juntos antes da escritura.</p></details>
     <details><summary>Vive no estrangeiro. Como é que vê o terreno?</summary><p>Primeiro vejo tudo à distância: mapa, plano diretor municipal e fotografias. Se o negócio avançar, vou lá pessoalmente antes de assinar.</p></details>
     <details><summary>Os herdeiros vivem no estrangeiro. Dá na mesma?</summary><p>Dá. Eu também sou emigrante e sei como é. Trata-se quase tudo à distância, e quem não puder vir à escritura pode passar uma procuração.</p></details>
     <details><summary>Prefere que lhe telefone?</summary><p>Prefiro mensagens escritas, para ficar tudo registado. Mande pelo WhatsApp e respondo-lhe o mais depressa que puder.</p></details>
   </div>
 </section>
+
+<style>
+.foot{background:var(--ol);color:#dfe6cc;text-align:center;padding-bottom:90px}
+.foot h2{color:#fff;margin-bottom:18px}
+.foot small{display:block;margin-top:22px;font-size:clamp(12.5px,3.4vw,16px);color:#eef2e2;white-space:nowrap}
+</style>
 <footer class="band foot">
   <h2>Tem terra parada? Vamos falar.</h2>
   <a class="btn wa" href="#" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
-  <small>Ricardo · Compro terrenos em Portugal · WhatsApp @comproterrenos · só mensagens escritas<br>
-  <a href="mailto:ricardo@comproterrenos.pt">ricardo@comproterrenos.pt</a> · <a href="https://www.facebook.com/profile.php?id=61597358578987" target="_blank" rel="noopener">Facebook</a><br>
-  © <span id="ano">2026</span> Compro Terrenos em Portugal</small>
+  <small>WhatsApp @comproterrenos · só mensagens escritas</small>
+  <small style="margin-top:10px">© <span id="ano">2026</span> Ricardo · Compro Terrenos em Portugal</small>
 </footer>
+
+<style>
+.badge{position:fixed;right:14px;bottom:14px;z-index:30}
+.badge>button{display:flex;align-items:center;gap:8px;background:#fff;color:#1c2112;border:0;border-radius:30px;padding:9px 14px;font:600 15px Archivo,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25);cursor:pointer;min-height:44px}
+.badge i{width:18px;height:10px;border:3px solid var(--az);border-bottom:0;border-radius:18px 18px 0 0;display:inline-block}
+.pop{position:absolute;right:0;bottom:56px;width:250px;background:#fff;color:#1c2112;border-radius:14px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:16px}
+.pop[hidden]{display:none}
+.pop b{display:block;font-size:19px;margin-bottom:6px}
+</style>
+<div class="badge"><div class="pop" id="pop" hidden><b>Estúdio Ponte</b>Sites e redes sociais para negócios com bom produto.<br>estudioponte.pt</div><button id="bt" aria-expanded="false"><i></i>Criado por Estúdio Ponte</button></div>
+
 <script>
 {
   const NUM = '351926078838';
@@ -173,7 +212,27 @@ h2{font-size:clamp(28px,4vw,40px)}
   document.querySelectorAll('a.wa').forEach(a => a.href = href);
   const n = document.querySelector('.num');
   if (n) n.textContent = 'WhatsApp: +' + NUM.slice(0,3) + ' ' + NUM.slice(3).replace(/(\d{3})(?=\d)/g,'$1 ');
-  const y = document.getElementById('ano'); if (y) y.textContent = new Date().getFullYear();
+
+  const layers = [...document.querySelectorAll('[data-speed]')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let busy = false;
+  const draw = () => {
+    if (!still) for (const l of layers) {
+      const sp = +l.dataset.speed;
+      const y = l.hasAttribute('data-rel') ? l.parentElement.getBoundingClientRect().top : -scrollY;
+      l.style.transform = `translateY(${-y*sp}px)`;
+    }
+    busy = false;
+  };
+  addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(draw); } }, {passive:true});
+  draw();
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  document.getElementById('ano').textContent = new Date().getFullYear();
+  const bt = document.getElementById('bt'), pop = document.getElementById('pop');
+  bt.onclick = () => { pop.hidden = !pop.hidden; bt.setAttribute('aria-expanded', !pop.hidden); };
 }
 </script>
 </body>
