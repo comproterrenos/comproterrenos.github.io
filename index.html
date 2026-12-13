@@ -52,6 +52,16 @@ h2{font-size:clamp(28px,4vw,40px)}
 .hero .layer svg{animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
 .hero .layer:nth-of-type(2) svg{animation-delay:.1s}.hero .layer:nth-of-type(3) svg{animation-delay:.2s}.hero .layer:nth-of-type(4) svg{animation-delay:.3s}.hero .layer:nth-of-type(5) svg{animation-delay:.4s}
 @keyframes rise{from{transform:translateY(18%)}}
+.hint{position:absolute;z-index:6;left:50%;bottom:22px;margin-left:-13px;width:26px;height:40px;border:2px solid rgba(255,255,255,.85);border-radius:14px}
+.hint::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;background:#fff;border-radius:2px;animation:sc 1.6s infinite}
+@keyframes sc{to{transform:translateY(12px);opacity:0}}
+@media(max-width:700px){.hint{display:none}}
+.bar{position:fixed;top:0;left:0;right:0;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px,calc((100vw - 1240px)/2));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .35s}
+.bar.on{transform:none}
+.bar b{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;color:var(--ink)}
+.bar b svg{width:30px;height:30px}
+.bar .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:520px){.bar b span{display:none}}
 .btn.wa{animation:up .9s .6s both,pulse 2.8s 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,143,78,.55)}70%{box-shadow:0 0 0 16px rgba(31,143,78,0)}100%{box-shadow:0 0 0 0 rgba(31,143,78,0)}}
 </style>
@@ -72,7 +82,7 @@ h2{font-size:clamp(28px,4vw,40px)}
       <rect x="50" y="10" width="14" height="12" fill="#1d4fa0"/>
       <path d="M84 6 L96 4 M88 18 L104 15 M86 30 L100 28" stroke="#b9b3a2" stroke-width="2"/>
     </g>
-    <use href="#ol" x="160" y="660"/><use href="#ol" x="330" y="645"/><use href="#ol" x="560" y="660"/><use href="#ol" x="1150" y="640"/><use href="#ol" x="1330" y="650"/>
+    <use href="#ol" x="600" y="662"/><use href="#ol" x="735" y="650"/><use href="#ol" x="1150" y="640"/><use href="#ol" x="1330" y="650"/>
   </svg></div>
   <div class="layer" data-speed="0.8"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice"><path d="M0 800 Q420 740 820 780 T1440 770 V900 H0Z" fill="#3f4c1f"/><g fill="#2f3d1c"><path d="M90 800 q10-40 20 0z"/><path d="M120 798 q8-30 16 0z"/><path d="M1240 790 q10-44 20 0z"/><path d="M1272 792 q8-30 16 0z"/><path d="M700 784 q9-36 18 0z"/></g><rect y="860" width="1440" height="40" fill="#2f3d1c"/></svg></div>
   <div class="htxt"><div class="in">
@@ -81,6 +91,7 @@ h2{font-size:clamp(28px,4vw,40px)}
     <p class="who2">Ricardo · português emigrado · sem comissões</p>
     <a class="btn wa" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Falar pelo WhatsApp</a>
   </div></div>
+  <a class="hint" href="#oque" aria-label="Ver o que compro"></a>
 </header>
 
 <style>
@@ -89,8 +100,11 @@ h2{font-size:clamp(28px,4vw,40px)}
 .buy h3{font-size:21px;margin-bottom:8px}
 .buy p{margin:0;color:var(--mute)}
 .buy svg{width:44px;height:44px;margin-bottom:14px}
+@media(hover:hover){.buy article{transition:transform .3s,box-shadow .3s}.buy article:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(47,61,28,.14)}.btn{transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}}
 </style>
-<section class="band">
+<div class="bar" id="bar" aria-hidden="true"><b><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2f3d1c"/><path d="M14 48V30L32 17L50 30V48Z" fill="#f2efe6"/><path d="M10 31L32 15L54 31" stroke="#a45a35" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="27" y="35" width="10" height="13" fill="#1f8f4e"/></svg><span>Compro Terrenos</span></b><a class="btn wa" href="#" target="_blank" rel="noopener" tabindex="-1">Falar pelo WhatsApp</a></div>
+
+<section class="band" id="oque">
   <div class="wrap">
     <h2 class="rv">O que compro</h2>
     <div class="buy">
@@ -167,11 +181,16 @@ h2{font-size:clamp(28px,4vw,40px)}
 
 <style>
 .faq details{border-bottom:1px solid var(--line);padding:16px 0}
-.faq summary{cursor:pointer;font-weight:800;font-size:19px;min-height:44px;display:flex;align-items:center}
+.faq .wrap>*{max-width:860px}
+.faq summary{cursor:pointer;font-weight:800;font-size:19px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--az2);font-size:22px;font-weight:600;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details[open] p{animation:up .4s both}
 .faq p{margin:8px 0 0;color:var(--mute);max-width:68ch}
 </style>
 <section class="band alt faq">
-  <div class="wrap" style="max-width:860px">
+  <div class="wrap">
     <h2 class="rv">Perguntas que me fazem</h2>
     <details><summary>É uma agência ou uma empresa?</summary><p>Não. Sou um particular, português, que compra terra para investir e cuidar dela, com a família. Não cobro comissões a quem vende.</p></details>
     <details><summary>Paga logo?</summary><p>Pago como fica escrito no contrato. Pode ser de uma vez na escritura, ou com sinal e o resto em prestações, se for melhor para as duas partes.</p></details>
@@ -197,7 +216,11 @@ h2{font-size:clamp(28px,4vw,40px)}
 <style>
 .badge{position:fixed;right:14px;bottom:14px;z-index:30;font-family:Archivo,system-ui,sans-serif}
 .badge>button{display:flex;align-items:center;gap:9px;background:#fff;color:#121212;border:0;border-radius:30px;padding:9px 16px 9px 12px;font:600 15px Archivo,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.22);cursor:pointer;min-height:44px}
-.badge>button svg{width:30px;height:23px}
+.badge>button svg{width:30px;height:23px;flex:none}
+.badge>button .tx{display:inline-block;max-width:200px;overflow:hidden;white-space:nowrap;transition:max-width .35s,opacity .3s}
+.badge.mini>button{padding:9px 12px;gap:0}
+.badge.mini>button .tx{max-width:0;opacity:0}
+.badge.mini>button:hover{gap:9px;padding:9px 16px 9px 12px}.badge.mini>button:hover .tx{max-width:200px;opacity:1}
 .pop{position:absolute;right:0;bottom:60px;width:280px;background:#0d0e14;color:#f1eee8;border-radius:18px;padding:22px;box-shadow:0 14px 40px rgba(0,0,0,.4);font-size:15px;line-height:1.45;transform-origin:bottom right;animation:popin .35s cubic-bezier(.2,.8,.3,1.2) both}
 @keyframes popin{from{opacity:0;transform:scale(.85) translateY(10px)}}
 .pop[hidden]{display:none}
@@ -208,7 +231,7 @@ h2{font-size:clamp(28px,4vw,40px)}
 .pop p{margin:0 0 10px;color:#b9b5ad}
 .pop span{font-weight:600;color:#7d93ff}
 </style>
-<div class="badge"><div class="pop" id="pop" hidden><div class="lg"><svg viewBox="0 0 400 300" aria-hidden="true"><circle cx="318" cy="52" r="18" fill="#ff6a3d"/><path d="M40 160 Q200 -40 360 160" fill="none" stroke="#7d93ff" stroke-width="22" stroke-linecap="round"/><path d="M120 103 V160 M200 62 V160 M280 103 V160" stroke="#f1eee8" stroke-width="9" stroke-linecap="round"/><path d="M18 160 H382" stroke="#f1eee8" stroke-width="18" stroke-linecap="round"/><path d="M40 182 Q200 360 360 182" fill="none" stroke="#7d93ff" stroke-width="16" stroke-linecap="round" opacity=".38"/></svg><b>estúdio<i>/</i>ponte</b></div><p>Sites e redes sociais para negócios com bom produto.</p><span>estudioponte.pt</span></div><button id="bt" aria-expanded="false"><svg viewBox="0 0 400 300" aria-hidden="true"><circle cx="318" cy="52" r="18" fill="#ff6a3d"/><path d="M40 160 Q200 -40 360 160" fill="none" stroke="#2443ff" stroke-width="22" stroke-linecap="round"/><path d="M120 103 V160 M200 62 V160 M280 103 V160" stroke="#121212" stroke-width="9" stroke-linecap="round"/><path d="M18 160 H382" stroke="#121212" stroke-width="18" stroke-linecap="round"/><path d="M40 182 Q200 360 360 182" fill="none" stroke="#2443ff" stroke-width="16" stroke-linecap="round" opacity=".38"/></svg>Criado por Estúdio Ponte</button></div>
+<div class="badge" id="badge"><div class="pop" id="pop" hidden><div class="lg"><svg viewBox="0 0 400 300" aria-hidden="true"><circle cx="318" cy="52" r="18" fill="#ff6a3d"/><path d="M40 160 Q200 -40 360 160" fill="none" stroke="#7d93ff" stroke-width="22" stroke-linecap="round"/><path d="M120 103 V160 M200 62 V160 M280 103 V160" stroke="#f1eee8" stroke-width="9" stroke-linecap="round"/><path d="M18 160 H382" stroke="#f1eee8" stroke-width="18" stroke-linecap="round"/><path d="M40 182 Q200 360 360 182" fill="none" stroke="#7d93ff" stroke-width="16" stroke-linecap="round" opacity=".38"/></svg><b>estúdio<i>/</i>ponte</b></div><p>Sites e redes sociais para negócios com bom produto.</p><span>estudioponte.pt</span></div><button id="bt" aria-expanded="false"><svg viewBox="0 0 400 300" aria-hidden="true"><circle cx="318" cy="52" r="18" fill="#ff6a3d"/><path d="M40 160 Q200 -40 360 160" fill="none" stroke="#2443ff" stroke-width="22" stroke-linecap="round"/><path d="M120 103 V160 M200 62 V160 M280 103 V160" stroke="#121212" stroke-width="9" stroke-linecap="round"/><path d="M18 160 H382" stroke="#121212" stroke-width="18" stroke-linecap="round"/><path d="M40 182 Q200 360 360 182" fill="none" stroke="#2443ff" stroke-width="16" stroke-linecap="round" opacity=".38"/></svg><span class="tx">Criado por Estúdio Ponte</span></button></div>
 
 <script>
 {
@@ -230,7 +253,10 @@ h2{font-size:clamp(28px,4vw,40px)}
     }
     busy = false;
   };
-  addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(draw); } }, {passive:true});
+  const bar = document.getElementById('bar'), badge = document.getElementById('badge');
+  const ui = () => { const past = scrollY > innerHeight * .75; bar.classList.toggle('on', past); bar.setAttribute('aria-hidden', !past); badge.classList.toggle('mini', scrollY > 120 && scrollY < document.body.scrollHeight - innerHeight - 200); };
+  addEventListener('scroll', () => { ui(); if (!busy) { busy = true; requestAnimationFrame(draw); } }, {passive:true});
+  ui();
   draw();
 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
