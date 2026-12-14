@@ -240,7 +240,7 @@ h2{font-size:clamp(28px,4vw,40px)}
   const href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(MSG);
   document.querySelectorAll('a.wa').forEach(a => a.href = href);
   const n = document.querySelector('.num');
-  if (n) n.textContent = 'WhatsApp: +' + NUM.slice(0,3) + ' ' + NUM.slice(3).replace(/(\d{3})(?=\d)/g,'$1 ');
+  if (n) n.textContent = 'WhatsApp @comproterrenos · só mensagens escritas';
 
   const layers = [...document.querySelectorAll('[data-speed]')];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
